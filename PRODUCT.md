@@ -29,7 +29,7 @@ vLLM Telemetry Deck is a lightweight, web-native telemetry deck built for vLLM a
 - Full metric coverage requires vLLM 0.32+; older versions map the metrics they expose (including legacy KV/prefix/inter-token aliases) and optional families that are absent are shown as not exported rather than as zero.
 - Configuration precedence, highest first: command-line flag, environment variable (`VLLM_TELEMETRY_URL`, `VLLM_TELEMETRY_API_KEY`), TOML file (including a `[probe]` section), built-in default.
 - `scripts/mock_server.py` (Python standard library only) runs the dashboard without a GPU server, with `--api-only` exercising API-only mode.
-- Development and checks use Rust 1.88+ (`cargo fmt`, `cargo clippy`, `cargo test`) plus optional Node for `node --check` syntax checks and the zero-dependency browser module tests (`node --test tests/js/`); Node is not needed to build or run.
+- Development and checks use Rust 1.88+ (`cargo fmt`, `cargo clippy`, `cargo test`) plus optional Node for `node --check` syntax checks and the zero-dependency browser module tests (`node --test tests/js/*.test.js`); Node is not needed to build or run.
 
 ## Capabilities and Constraints
 

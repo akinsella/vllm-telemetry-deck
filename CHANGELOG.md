@@ -11,7 +11,7 @@ All notable changes to this project are documented in this file. The format foll
 - Browser trust boundary on the dashboard server: `Host` allowlist derived from the listen address,
   same-origin JSON enforcement on control `POST`s (`Origin` / `Sec-Fetch-Site` checks), and
   `Content-Security-Policy` / `nosniff` / `no-referrer` / frame-deny headers on every response.
-- Zero-dependency browser module tests (`node --test tests/js/`) covering formatters, chart paths,
+- Zero-dependency browser module tests (`node --test tests/js/*.test.js`) covering formatters, chart paths,
   and hostile-string escaping across every view and inspector signal; wired into CI along with
   cross-OS checks, `cargo audit` and Dependabot.
 - Local mock-server integration tests for poller scrapes, probe streaming and probe handler flow;
@@ -121,6 +121,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Fixed
 
+- CI browser module tests pass explicit test files (`tests/js/*.test.js`) so the command works
+  on Node 22 as well as newer Node releases; docs and `npm test` use the same form.
 - Final security and quality hardening: probe `finish_reason` is capped at 64 characters; API-key
   material reflected by an upstream into successful metadata (version, model IDs, metric labels,
   fingerprint, finish reason, probe errors) is scrubbed at ingestion; probes now have a 120 s
