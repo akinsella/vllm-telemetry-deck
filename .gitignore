@@ -1,0 +1,27 @@
+/target
+**/*.rs.bk
+
+# Secrets and key material never enter the repository.
+.env
+.env.*
+*.pem
+*.key
+id_*
+*.p12
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+
+# Local agent working files
+.superpowers/
+.opencode/
+.impeccable/
+.claude/
+.cursor/
+.aider*
+
+# Python bytecode (it embeds the absolute paths of the machine that ran it)
+__pycache__/
+*.pyc

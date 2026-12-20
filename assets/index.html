@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" data-theme="default">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>vllm-telemetry-deck</title>
+    <link rel="stylesheet" href="/assets/app.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M13 3l10 11.5L13 26 3 14.5z' fill='%239dc0ff'/%3E%3Cpath d='M19 6l10 11.5L19 29 9 17.5z' fill='%235b9dff'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <div class="app">
+      <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+        <div class="side-head">
+          <a class="brand" href="#overview" data-action="tab" data-tab="overview" aria-label="vLLM telemetry deck overview">
+            <span class="brand-text"><strong>vLLM</strong><small>telemetry deck</small></span>
+          </a>
+          <button type="button" class="side-toggle" id="side-toggle" data-action="toggle-sidebar" aria-controls="sidebar" aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar ([)">
+            <svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 6l-6 6 6 6" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="nav" id="nav" aria-label="Views"></nav>
+
+        <div class="side-foot">
+          <div class="side-actions">
+            <button type="button" class="side-btn" data-action="theme" title="Cycle theme (t)" aria-label="Cycle theme">
+              <svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+              </svg>
+              <span>Theme</span><em id="theme-name">default</em>
+            </button>
+            <a class="side-btn" href="/api/export?format=json" data-export="json" title="Download session JSON (e)" aria-label="Download session JSON">
+              <svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+              </svg>
+              <span>Session JSON</span>
+            </a>
+            <a class="side-btn" href="/api/export?format=csv" data-export="csv" title="Download session CSV (c)" aria-label="Download session CSV">
+              <svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+              </svg>
+              <span>Session CSV</span>
+            </a>
+            <button type="button" class="side-btn" data-action="open-help" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">
+              <svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9.1 9a3 3 0 015.8 1c0 2-3 2.5-3 4" /><path d="M12 17h.01" />
+              </svg>
+              <span>Shortcuts</span>
+            </button>
+          </div>
+          <div class="side-meta" id="side-meta"></div>
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <div class="page-head">
+            <h1 id="view-title">Overview</h1>
+            <p id="view-sub">Live inference telemetry at a glance</p>
+          </div>
+          <div class="topbar-actions">
+            <div class="top-window" id="window-picker">
+              <button
+                type="button"
+                class="window-trigger"
+                id="window-trigger"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="window-popover"
+                aria-label="Chart time window: 5m"
+                title="Chart time window: 5m (d / Shift+D)"
+              >
+                <svg class="window-trigger-ico ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
+                </svg>
+                <span class="window-trigger-label" id="window-label">5m</span>
+                <svg class="window-caret ico" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+              <div
+                class="window-popover"
+                id="window-popover"
+                role="dialog"
+                aria-label="Chart time window"
+                hidden
+              ></div>
+            </div>
+            <button
+              type="button"
+              id="average-toggle"
+              class="switch top-switch"
+              role="switch"
+              aria-checked="false"
+              aria-label="Show moving average on charts"
+              data-action="toggle-average"
+              title="Show a smooth moving average line on charts"
+            >
+              <span class="switch-knob" aria-hidden="true"></span><span class="switch-text">Avg</span>
+            </button>
+            <button type="button" class="palette-trigger" data-action="open-palette" title="Command palette (Ctrl/⌘ K)">
+              <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" /><path d="M21 21l-4.35-4.35" />
+              </svg>
+              <span>Jump to…</span>
+              <kbd>⌘K</kbd>
+            </button>
+            <button type="button" class="icon-btn" id="pause-btn" data-action="toggle-pause" title="Pause live stream (Space)" aria-label="Pause live stream" aria-pressed="false"></button>
+            <button type="button" class="icon-btn" id="refresh-btn" data-action="refresh" title="Poll target now (r)" aria-label="Refresh now"></button>
+            <button type="button" class="icon-btn" data-action="open-help" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">?</button>
+          </div>
+        </header>
+
+        <div class="statusbar" id="status" aria-live="off"></div>
+        <div class="banner" id="banner" role="status" hidden></div>
+        <div class="sr-only" id="live-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+        <main id="main" tabindex="-1">
+          <div class="loading">Connecting to dashboard…</div>
+        </main>
+
+        <footer class="footer">
+          <div class="footer-info" id="footer-info"></div>
+          <div class="footer-keys">
+            <span><kbd>1</kbd>–<kbd>6</kbd> views</span>
+            <span><kbd>Space</kbd> pause</span>
+            <span><kbd>⌘K</kbd> jump</span>
+            <span><kbd>p</kbd> probe</span>
+            <span><kbd>t</kbd> theme</span>
+            <span><kbd>?</kbd> help</span>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <div
+      class="sidebar-resizer"
+      id="sidebar-resizer"
+      role="separator"
+      aria-orientation="vertical"
+      aria-label="Resize sidebar"
+      aria-valuemin="180"
+      aria-valuemax="360"
+      aria-valuenow="226"
+      tabindex="0"
+    ></div>
+
+    <button type="button" class="inspector-backdrop" id="inspector-backdrop" data-action="close-inspector" tabindex="-1" aria-label="Close details"></button>
+    <aside class="inspector" id="inspector" aria-label="Signal inspector" hidden>
+      <div id="inspector-body"></div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <dialog id="help-dialog" class="help" aria-labelledby="help-title">
+      <div class="help-head">
+        <h2 id="help-title">Keyboard shortcuts</h2>
+        <button type="button" class="icon-btn" data-action="close-help" aria-label="Close help">✕</button>
+      </div>
+      <div class="help-grid">
+        <section>
+          <h3>Views</h3>
+          <dl>
+            <div><dt><kbd>1</kbd></dt><dd>Overview</dd></div>
+            <div><dt><kbd>2</kbd></dt><dd>Latency</dd></div>
+            <div><dt><kbd>3</kbd></dt><dd>Engine &amp; cache</dd></div>
+            <div><dt><kbd>4</kbd></dt><dd>Reliability</dd></div>
+            <div><dt><kbd>5</kbd></dt><dd>Speculative decoding</dd></div>
+            <div><dt><kbd>6</kbd></dt><dd>Live probes</dd></div>
+          </dl>
+        </section>
+        <section>
+          <h3>Actions</h3>
+          <dl>
+            <div><dt><kbd>Space</kbd></dt><dd>Pause or resume the live stream</dd></div>
+            <div><dt><kbd>⌘K</kbd> / <kbd>/</kbd></dt><dd>Open the command palette</dd></div>
+            <div><dt><kbd>p</kbd></dt><dd>Run one streaming probe</dd></div>
+            <div><dt><kbd>a</kbd></dt><dd>Toggle auto-probe</dd></div>
+            <div><dt><kbd>m</kbd></dt><dd>Cycle the probe model</dd></div>
+            <div><dt><kbd>r</kbd></dt><dd>Poll the target now</dd></div>
+            <div><dt><kbd>t</kbd></dt><dd>Cycle the colour theme</dd></div>
+            <div><dt><kbd>d</kbd> / <kbd>Shift</kbd>+<kbd>d</kbd></dt><dd>Cycle the chart time window forward / back</dd></div>
+            <div><dt><kbd>[</kbd></dt><dd>Collapse or expand the sidebar</dd></div>
+            <div><dt><kbd>e</kbd> / <kbd>c</kbd></dt><dd>Download session JSON / CSV</dd></div>
+            <div><dt><kbd>?</kbd> / <kbd>Esc</kbd></dt><dd>Open help / close dialogs and details</dd></div>
+          </dl>
+        </section>
+      </div>
+      <h3>About</h3>
+      <p class="hint">
+        Live state arrives over Server-Sent Events (<code>/api/stream</code>) and falls back to polling
+        <code>/api/state</code> if the stream drops. Pausing freezes the view without closing the stream.
+        Click any key signal card to open its detail drawer. The server polls <code>/metrics</code>,
+        <code>/health</code>, <code>/version</code>, and <code>/v1/models</code> on your behalf; API keys
+        never reach the browser. Probes send one streaming Chat Completions request and only run on
+        demand or while auto-probe is on.
+      </p>
+    </dialog>
+
+    <dialog id="palette-dialog" class="palette" aria-label="Command palette">
+      <div class="palette-search">
+        <svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" /><path d="M21 21l-4.35-4.35" />
+        </svg>
+        <input
+          id="palette-input"
+          type="text"
+          placeholder="Jump to a view or run an action…"
+          autocomplete="off"
+          spellcheck="false"
+          role="combobox"
+          aria-label="Search commands"
+          aria-controls="palette-list"
+          aria-expanded="true"
+          aria-autocomplete="list"
+        />
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="palette-list" id="palette-list" role="listbox" aria-label="Commands"></ul>
+      <div class="palette-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> select</span>
+        <span id="palette-count"></span>
+      </div>
+    </dialog>
+
+    <div id="tip" class="chart-tip" hidden></div>
+    <noscript><p class="loading">vllm-telemetry-deck needs JavaScript enabled.</p></noscript>
+    <script type="module" src="/assets/app.js"></script>
+  </body>
+</html>

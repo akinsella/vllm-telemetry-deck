@@ -1,0 +1,55 @@
+# Example configuration for vllm-telemetry-deck.
+#
+# Copy this file to the default location:
+#   Linux:   ~/.config/vllm-telemetry-deck/config.toml
+#   macOS:   ~/Library/Application Support/vllm-telemetry-deck/config.toml
+#   Windows: %APPDATA%\vllm-telemetry-deck\config.toml
+# or pass another path with --config <PATH>.
+#
+# Precedence, highest first:
+#   command-line flag > environment variable > this file > built-in default.
+
+# Base URL of the OpenAI-compatible server (must start with http:// or https://).
+url = "http://localhost:8000"
+
+# Optional bearer token, sent as "Authorization: Bearer <key>".
+# Prefer VLLM_TELEMETRY_API_KEY. If the key must live in this file, keep the file private
+# (chmod 600); the server warns when it is readable by other users. Avoid --api-key
+# on shared machines because command-line arguments are visible in ps.
+# It is never sent to the browser or included in session exports.
+# api_key = "your-api-key"
+
+# Address the dashboard listens on. The default keeps it on this machine only.
+# The dashboard has no login, so only bind a wider address on a trusted network.
+# A loopback bind only accepts loopback Host headers (DNS-rebinding protection).
+host = "127.0.0.1"
+port = 8080
+
+# Metrics poll interval in milliseconds (at least 100).
+refresh_ms = 1000
+
+# HTTP timeout in milliseconds (at least 100).
+timeout_ms = 10000
+
+# Initial colour theme: default, dark, black, dracula, gruvbox, nord, monokai, tokyo-night, purple, light.
+# The browser remembers a theme you pick with t.
+theme = "default"
+
+# Default model for the live probe. When omitted, the first model reported by
+# /v1/models is used; press m in the Probe view to cycle models.
+# model = "example-model"
+
+# Maximum points returned per history chart window (between 10 and 10000).
+# The server retains the last 24 hours in time buckets and downsamples the browser's selected
+# window (30 s to 24 h in the UI) to at most this many points per chart.
+history = 300
+
+[probe]
+# User message sent by the synthetic streaming probe.
+prompt = "Reply with the single word: pong"
+
+# Generation cap for the probe reply (at least 1).
+max_tokens = 16
+
+# Seconds between probes while auto-probe is on (at least 1).
+auto_interval_secs = 5

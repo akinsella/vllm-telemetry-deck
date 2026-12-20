@@ -1,0 +1,32 @@
+name: Bug report
+description: Something does not work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a security problem, do not open an issue: use the Security tab, "Report a vulnerability".
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: The exact command, the flags or config, and what the server was running.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, terminal, Rust version, server distribution and version, backend mode shown in the status bar.
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: Paste the relevant output or an exported session. Remove any secret or private address first.
+      render: shell

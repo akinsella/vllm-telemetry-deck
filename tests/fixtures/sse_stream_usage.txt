@@ -1,0 +1,12 @@
+data: {"id":"chatcmpl-886271cf5a99d905","object":"chat.completion.chunk","created":1797774249,"model":"example-model","choices":[{"index":0,"delta":{"role":"assistant","content":""},"logprobs":null,"finish_reason":null}],"prompt_token_ids":null,"prompt_text":null}
+
+data: {"id":"chatcmpl-886271cf5a99d905","object":"chat.completion.chunk","created":1797774249,"model":"example-model","choices":[{"index":0,"delta":{"reasoning":"We"},"logprobs":null,"finish_reason":null,"token_ids":null}],"kv_transfer_params":null}
+
+data: {"id":"chatcmpl-886271cf5a99d905","object":"chat.completion.chunk","created":1797774249,"model":"example-model","choices":[{"index":0,"delta":{"reasoning":" need answer single"},"logprobs":null,"finish_reason":null,"token_ids":null}],"kv_transfer_params":null}
+
+data: {"id":"chatcmpl-886271cf5a99d905","object":"chat.completion.chunk","created":1797774249,"model":"example-model","choices":[{"index":0,"delta":{"reasoning":" word pong."},"logprobs":null,"finish_reason":"length","stop_reason":null,"token_ids":null,"weight_versions":null}],"kv_transfer_params":null}
+
+data: {"id":"chatcmpl-886271cf5a99d905","object":"chat.completion.chunk","created":1797774249,"model":"example-model","choices":[],"usage":{"prompt_tokens":38,"total_tokens":46,"completion_tokens":8,"prompt_tokens_details":{"cached_tokens":0,"created_cache_tokens":0},"completion_tokens_details":{"reasoning_tokens":8}},"system_fingerprint":"vllm-0.0.0-tp8-ep-fixture"}
+
+data: [DONE]
+

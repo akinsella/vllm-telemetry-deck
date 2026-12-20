@@ -1,0 +1,43 @@
+[package]
+name = "vllm-telemetry-deck"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "A lightweight, single-binary web telemetry deck for vLLM and OpenAI-compatible inference servers."
+license = "Apache-2.0"
+repository = "https://github.com/akinsella/vllm-telemetry-deck"
+readme = "README.md"
+publish = false
+keywords = ["web", "vllm", "monitoring", "llm", "dashboard"]
+categories = ["command-line-utilities", "visualization"]
+
+[dependencies]
+anyhow = "1"
+axum = "0.8"
+clap = { version = "4", features = ["derive"] }
+csv = "1"
+dirs = "7"
+futures-util = "0.3"
+reqwest = { version = "0.13", default-features = false, features = ["json", "stream", "http2", "rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync", "net", "signal"] }
+toml = "1"
+
+[dev-dependencies]
+http-body-util = "0.1"
+tempfile = "3"
+tower = { version = "0.5", features = ["util"] }
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "deny"
+
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1

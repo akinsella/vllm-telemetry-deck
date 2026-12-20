@@ -1,0 +1,9 @@
+{
+  "name": "vllm-telemetry-deck-assets",
+  "private": true,
+  "type": "module",
+  "description": "Browser ES modules for vllm-telemetry-deck. No dependencies and no build step; Node is only used by the optional unit tests.",
+  "scripts": {
+    "test": "node --test tests/js/"
+  }
+}
