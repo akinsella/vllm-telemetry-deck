@@ -43,7 +43,7 @@ JavaScript syntax check (ES modules) and zero-dependency browser module tests:
 tmp="$(mktemp -d)"
 for f in assets/*.js; do cp "$f" "$tmp/$(basename "${f%.js}").mjs"; done
 for f in "$tmp"/*.mjs; do node --check "$f"; done
-node --test tests/js/
+node --test tests/js/*.test.js
 ```
 
 Manual smoke test:

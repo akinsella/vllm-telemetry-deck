@@ -363,7 +363,7 @@ approach and manual checklist.
 cargo fmt --all --check
 cargo clippy --all-targets -- -D warnings
 cargo test
-node --test tests/js/
+node --test tests/js/*.test.js
 ```
 
 To regenerate the README screenshot and demo (needs a built release binary, Python 3, Chrome and

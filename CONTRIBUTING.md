@@ -48,7 +48,7 @@ for f in "$tmp"/*.mjs; do node --check "$f"; done
 Browser module tests (zero dependencies, plain `node --test`):
 
 ```sh
-node --test tests/js/
+node --test tests/js/*.test.js
 ```
 
 To try the dashboard without a server, start the mock and point the binary at it:
